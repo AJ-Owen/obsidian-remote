@@ -1,0 +1,24 @@
+services:
+  obsidian-remote:
+    image: ghcr.io/${GITHUB_USER:?set GITHUB_USER}/obsidian-remote:${TAG:-1.12.7}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
+      args:
+        OBSIDIAN_VERSION: "1.12.7"
+    container_name: obsidian-remote
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - CUSTOM_USER=
+      - PASSWORD=
+    volumes:
+      - ./config:/config
+      - ./vaults:/vaults
